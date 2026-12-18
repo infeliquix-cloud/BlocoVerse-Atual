@@ -291,8 +291,7 @@ const _d4=draw;
 draw=function(){const i=TABS.findIndex(t=>t[0]==='adm');if(nmAdm()&&i<0)TABS.push(['adm','👑 Admin']);if(!nmAdm()&&i>=0)TABS.splice(i,1);if(D.cur)mine();
 if(D.cur&&(BANNED||act(U()))&&!nmAdm()){stop3d();$('nav').innerHTML='';$('hd').textContent='';$('v').innerHTML='<div class="card"><h2>🚫 Conta banida</h2><p>Esta conta foi banida da plataforma por um administrador.</p><button class="b g" onclick="D.cur=null;save();draw()">Sair</button></div>';return}
 _d4();if(D.cur&&(vset().has(D.cur)||nmAdm()))$('hd').innerHTML=esc(D.cur)+BADGE+' · 💎 '+U().bux};
-const _r4=reg;reg=function(){if($('un').value.trim()===ADM&&!OWNER)return alert('Este nome é reservado.');_r4()};
-['chat','fr','rk'].forEach(k=>{const o=V[k];V[k]=()=>addB(o())});
+const _r4=reg;reg=function(){if($('un').value.trim()===ADM&&!OWNER)return alert('Este nome é reservado.');_r4()};['chat','fr','rk','gr','ev'].forEach(k=>{const o=V[k];V[k]=()=>addB(o())});
 function adm(k,a,v){if(!isAdm()||!DB)return;const m=MOD[k]||{},n=parseInt(v)||0;if(a==='bux'&&!n)return alert('Digite a quantidade de diamantes.');if(a==='ban'&&!m.ban&&!confirm('Banir este jogador?'))return;
 const p=a==='bux'?{bux:(m.bux||0)+n}:a==='ver'?{verified:!m.verified}:{ban:!m.ban};DB.doc('mod/'+k).set(Object.assign({},m,p)).catch(()=>alert('Falha ao salvar a ação.'))}
 function fadm(a){if(!isAdm())return;const n=nz($('an').value),q=parseInt(($('aq')||{}).value)||0;if(!n)return alert('Digite o nome do jogador.');const mn=parseInt(($('bt')||{}).value)||0,UNT=mn?Date.now()+mn*6e4:0;if(a==='bux'&&!q)return alert('Digite a quantidade de diamantes.');
