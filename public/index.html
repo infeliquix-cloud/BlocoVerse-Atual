@@ -669,3 +669,19 @@ W={m:'secure',s:3,n:D.cur,p:'123456',msg:''};await wzEnd();if(U()&&U().ph)toast(
 const _l2=login2;login2=async function(){const n=$('un').value.trim(),p=$('pw').value;try{if(n&&p&&await window.__adopt(n,await hp(p,nz(n)))){UID=localStorage.getItem('bv_uid');lp=''}}catch(e){}return _l2()};
 </script>
 </body></html>
+function resgatarNatal(eventoId){
+  const u = U();
+  if(u.ev.includes(eventoId)) return alert('Você já resgatou esses itens!');
+  
+  // Adiciona todos os itens de Natal ao inventário
+  EVENTS.find(e=>e.id===eventoId).itens.forEach(id=>{
+    if(!u.inv.includes(id)) u.inv.push(id);
+  });
+  
+  u.ev.push(eventoId);
+  note('🎄 Você resgatou o Conjunto Papai Noel e a Bengala Doce!');
+  save();
+  draw();
+  alert('✅ Parabéns! Você recebeu:\n🎅 Chapéu de Papai Noel\n🧔 Barba de Papai Noel\n🧥 Casaco de Natal\n🍬 Bengala Doce');
+}
+
