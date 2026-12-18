@@ -32,4 +32,4 @@ if(u.pathname==='/api/stream'){const c={id:crypto.randomBytes(6).toString('hex')
 if(u.pathname==='/api/rpc'&&req.method==='POST'){let s='';req.on('data',d=>{s+=d;if(s.length>4e5)req.destroy()});req.on('end',()=>{let out;try{const c=clients.get(req.headers['x-peer']),uid=String(req.headers['x-uid']||'');if(!c||!/^[A-Za-z0-9_-]{6,64}$/.test(uid))throw'no_session';out=rpc(c,uid,req.headers['x-owner'],JSON.parse(s))}catch(e){out={err:typeof e==='string'?e:'error'}}res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(out))});return}
 let f=path.join(__dirname,'public',u.pathname==='/'?'index.html':decodeURIComponent(u.pathname));if(!f.startsWith(path.join(__dirname,'public'))){res.writeHead(403);return res.end()}
 fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);return res.end('404')}res.writeHead(200,{'content-type':MIME[path.extname(f)]||'application/octet-stream'});res.end(d)})
-}).listen(PORT,()=>console.log('BlocoVerse na porta '+PORT));
+}).listen(PORT,()=>console.log('BlocoVerse na porta '+PORT))
